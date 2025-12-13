@@ -38,8 +38,8 @@ export default function Register() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50 px-4">
-      <div className="max-w-md w-full bg-white rounded-lg shadow-md p-8">
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-r from-[rgb(0,99,99)] to-[rgb(33,33,33)] px-4">
+      <div className="max-w-md w-full bg-gradient-to-r from-[rgb(33,33,33)] to-[rgb(0,99,99)] rounded-lg shadow-md p-8">
         <h2 className="text-2xl font-bold text-center mb-6">Criar Conta</h2>
         
         {error && (
@@ -50,7 +50,7 @@ export default function Register() {
 
         <div className="space-y-4">
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
+            <label className="block text-sm font-medium text-[rgb(242,242,242)] mb-1">
               Nome de usuário
             </label>
             <input
@@ -63,7 +63,7 @@ export default function Register() {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
+            <label className="block text-sm font-medium text-[rgb(242,242,242)] mb-1">
               Email
             </label>
             <input
@@ -76,7 +76,7 @@ export default function Register() {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
+            <label className="block text-sm font-medium text-[rgb(242,242,242)] mb-1">
               Senha
             </label>
             <input
@@ -92,20 +92,20 @@ export default function Register() {
           <button
             onClick={handleSubmit}
             disabled={loading}
-            className="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 disabled:bg-gray-400"
+            className="w-full bg-[rgb(33,66,66)] text-white py-2 rounded-lg hover:bg-[rgb(22,55,55)] disabled:bg-gray-400"
           >
             {loading ? 'Criando conta...' : 'Cadastrar'}
           </button>
         </div>
 
-        <p className="text-center text-sm text-gray-600 mt-4">
+        <p className="text-center text-sm text-[rgb(242,242,242)] mt-4">
           Já tem conta?{' '}
-          <Link href="/login" className="text-blue-600 hover:text-blue-800">
+          <Link href="/login" className="text-[rgb(22,122,222)] hover:text-[rgb(0,200,255)]">
             Faça login
           </Link>
         </p>
 
-        <Link href="/" className="block text-center text-sm text-gray-600 mt-4 hover:text-gray-900">
+        <Link href="/" className="block text-center text-sm text-[rgb(242,242,242)] mt-4 hover:text-white">
           ← Voltar para home
         </Link>
       </div>

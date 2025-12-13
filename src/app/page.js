@@ -82,7 +82,12 @@ export default function Home() {
 
       <header className="shadow-sm p-4">
           <div className="flex gap-4">
-            <button onClick={signOut} className="bg-[rgb(220,20,60)] text-[rgb(242,242,242)] px-6 py-2 rounded-lg">Sair</button>
+            {
+              user && 
+              <button onClick={signOut} className="bg-[rgb(220,20,60)] text-[rgb(242,242,242)] px-6 py-2 rounded-lg">
+                Sair
+              </button>
+            }
           </div>
       </header>
       
@@ -93,13 +98,42 @@ export default function Home() {
         {/* Header */}
         <div className="mb-8">
           <h1 className="text-3xl text-[rgb(242,242,242)] mb-2">
-            {user ? `Bem-vindo de volta! 👋` : 'Nice Grammar - A gramática do inglês mais divertida'}
+            {user ? `Bem-vindo de volta! 👋` : 'Nice Grammar - inglês e gramática com estilo'}
+          </h1>
+          <h1 className="text-1xl text-[rgb(242,242,242)] mb-2 mt-3">
+            {!user ? `Bem-vindo! caro visitante 👋` : 'Nice Grammar - inglês e gramática com estilo'}
           </h1>
           {user && (
-            <p className="text-[rgb(242,242,242)]">
-              Continue praticando 🔽
-            </p>
+            <p className="text-[rgb(242,242,242)]">Continue praticando 🔽</p>
           )}
+        </div>
+
+        {/* Call to Action para usuários não logados */}
+        {!user && (
+          <div className="bg-gradient-to-r from-[rgb(33,66,99)] to-[rgb(0,99,99)] mt-8 rounded-xl p-6 text-center">
+            <h3 className="text-xl text[rgb(242,242,242)] mb-2">
+              Crie sua conta e salve suas pontuações! 🎯
+            </h3>
+            <p className="text[rgb(242,242,242)] mb-4">
+              Acompanhe seu progresso e compare com outros jogadores.
+            </p>
+            <div className="flex gap-4 justify-center">
+              <Link href="/login">
+                <button className="bg-[rgb(0,99,99)] text-[rgb(242,242,242)] px-6 py-2 rounded-lg hover:bg-[rgb(0,120,99)] transition">
+                  Entrar
+                </button>
+              </Link>
+              <Link href="/register">
+                <button className="bg-[rgb(242,242,242)] text-[rgb(0,99,99)] border-2 px-6 py-2 rounded-lg hover:bg-blue-50 transition">
+                  Criar Conta
+                </button>
+              </Link>
+            </div>
+          </div>
+        )}
+
+        <div className="flex items-center justify-between mt-3">
+          <h3 className="text-2xl mb-2">🎮 Jogos</h3>
         </div>
 
         {/* Banner do Jogo */}
@@ -107,11 +141,9 @@ export default function Home() {
           <div className="bg-gradient-to-r from-[rgb(0,99,99)] to-[rgb(33,33,33)] text-white p-8 rounded-xl cursor-pointer hover:shadow-2xl transition-all duration-300 transform hover:scale-105 mb-8">
             <div className="flex items-center justify-between">
               <div>
-                <h3 className="text-3xl font-bold mb-2">
-                  🎮 Jogo de busca e memorização
-                </h3>
+                <h3 className="text-2xl mb-2">Busca e memorização</h3>
                 <p className="text-blue-100 text-center">
-                  Busque vocabulários em tela de uma forma divertida
+                  busque vocabulários em tela de uma forma divertida
                 </p>
               </div>
               <div className="text-3xl m-2">▶️</div>
@@ -119,13 +151,13 @@ export default function Home() {
           </div>
         </Link>
 
-        <div className='flex items-center justify-between'>
+        <div className='flex items-center justify-between mt-4 mb-4'>
           <h3 className="text-3xl font-bold mb-2">👷 Em breve, mais jogos 🚧🏗️</h3>
         </div>
 
         {/* Seção de Pontuações */}
         <div className="bg-gradient-to-r from-[rgb(0,99,99)] to-[rgb(33,44,55)] rounded-xl shadow-lg p-6">
-          <h2 className="text-2xl font-bold text-gray-900 mb-4">
+          <h2 className="text-2xl text-[rgb(242,242,242)] mb-4">
             {user ? `📊 Suas Pontuações` : '🏆 Ranking Global'}
           </h2>
 
@@ -180,36 +212,13 @@ export default function Home() {
               </p>
               <Link href="/jogo-busca-memorizacao">
                 <button className="bg-blue-500 text-white px-6 py-2 rounded-lg hover:bg-blue-600 transition">
-                  Jogar Agora
+                  jogar agora
                 </button>
               </Link>
             </div>
           )}
         </div>
 
-        {/* Call to Action para usuários não logados */}
-        {!user && (
-          <div className="bg-gradient-to-r from-[rgb(33,66,99)] to-[rgb(0,99,99)] mt-8 rounded-xl p-6 text-center">
-            <h3 className="text-xl font-bold text-gray-900 mb-2">
-              Crie sua conta e salve suas pontuações! 🎯
-            </h3>
-            <p className="text[rgb(242,242,242)] mb-4">
-              Acompanhe seu progresso e compare com outros jogadores.
-            </p>
-            <div className="flex gap-4 justify-center">
-              <Link href="/login">
-                <button className="bg-[rgb(0,99,99)] text-[rgb(242,242,242)] px-6 py-2 rounded-lg hover:bg-[rgb(0,120,99)] transition">
-                  Entrar
-                </button>
-              </Link>
-              <Link href="/register">
-                <button className="bg-[rgb(242,242,242)] text-[rgb(0,99,99)] border-2 px-6 py-2 rounded-lg hover:bg-blue-50 transition">
-                  Criar Conta
-                </button>
-              </Link>
-            </div>
-          </div>
-        )}
       </div>
 
 </main>
